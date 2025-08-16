@@ -1,0 +1,264 @@
+// ======================================
+//  🚀 AI Agency - Next.js + Tailwind Site
+//  One-Paste Code Scaffold
+// ======================================
+
+// ---------- package.json (just FYI) ----------
+// after `npx create-next-app@latest ai-agency --typescript --tailwind --app`
+// run: npm install framer-motion lucide-react
+
+// ---------- tailwind.config.ts ----------
+import type { Config } from "tailwindcss";
+
+const config: Config = {
+  content: [
+    "./app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./components/**/*.{js,ts,jsx,tsx,mdx}",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        brand: {
+          blue: "#2F80ED",
+          purple: "#9B51E0",
+        },
+      },
+    },
+  },
+  plugins: [],
+};
+export default config;
+
+// ---------- app/layout.tsx ----------
+import "./globals.css";
+import type { Metadata } from "next";
+import { Inter } from "next/font/google";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+
+const inter = Inter({ subsets: ["latin"] });
+
+export const metadata: Metadata = {
+  title: "AI Agency | Intelligent Future",
+  description:
+    "Premium AI Systems, Chatbots, Automations & Consulting for Digital Transformation.",
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body className={`${inter.className} bg-[#0B0F17] text-white`}>
+        <Navbar />
+        <main className="min-h-screen">{children}</main>
+        <Footer />
+      </body>
+    </html>
+  );
+}
+
+// ---------- components/Navbar.tsx ----------
+"use client";
+import Link from "next/link";
+import { useState } from "react";
+import { Menu, X } from "lucide-react";
+
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
+  return (
+    <nav className="sticky top-0 z-50 backdrop-blur bg-black/40 px-6 py-3 flex items-center justify-between">
+      <Link href="/" className="text-xl font-bold">
+        AI Agency
+      </Link>
+      <div className="hidden md:flex space-x-6">
+        <Link href="/services">Services</Link>
+        <Link href="/about">About</Link>
+        <Link href="/blog">Blog</Link>
+        <Link href="/contact">Contact</Link>
+      </div>
+      <button className="md:hidden" onClick={() => setOpen(!open)}>
+        {open ? <X /> : <Menu />}
+      </button>
+      {open && (
+        <div className="absolute top-14 right-6 bg-black/80 p-4 rounded-lg md:hidden flex flex-col space-y-4">
+          <Link href="/services">Services</Link>
+          <Link href="/about">About</Link>
+          <Link href="/blog">Blog</Link>
+          <Link href="/contact">Contact</Link>
+        </div>
+      )}
+    </nav>
+  );
+}
+
+// ---------- components/Footer.tsx ----------
+export default function Footer() {
+  return (
+    <footer className="bg-black/70 py-6 text-center text-gray-400">
+      <p>© {new Date().getFullYear()} AI Agency. All rights reserved.</p>
+    </footer>
+  );
+}
+
+// ---------- components/CTAButton.tsx ----------
+type Props = { text: string; href: string };
+export default function CTAButton({ text, href }: Props) {
+  return (
+    <a
+      href={href}
+      className="px-6 py-3 rounded-lg bg-gradient-to-r from-blue-600 to-purple-600 hover:opacity-90 transition"
+    >
+      {text}
+    </a>
+  );
+}
+
+// ---------- components/Hero.tsx ----------
+import CTAButton from "./CTAButton";
+
+export default function Hero() {
+  return (
+    <section className="flex flex-col items-center justify-center text-center py-24 bg-gradient-to-b from-[#0B0F17] to-black">
+      <h1 className="text-5xl md:text-6xl font-bold mb-6">
+        Build Smarter with <span className="text-blue-500">AI</span>
+      </h1>
+      <p className="text-gray-400 max-w-2xl mb-8">
+        We craft intelligent systems, chatbots, workflow automations, and
+        enterprise consulting to future-proof your business.
+      </p>
+      <CTAButton text="Book a Demo" href="/contact" />
+    </section>
+  );
+}
+
+// ---------- components/ServiceCard.tsx ----------
+import { ReactNode } from "react";
+type Props = { title: string; desc: string; icon: ReactNode };
+export default function ServiceCard({ title, desc, icon }: Props) {
+  return (
+    <div className="p-6 bg-white/5 border border-white/10 rounded-xl hover:scale-105 transition">
+      <div className="mb-4">{icon}</div>
+      <h3 className="text-xl font-semibold mb-2">{title}</h3>
+      <p className="text-gray-400">{desc}</p>
+    </div>
+  );
+}
+
+// ---------- app/page.tsx (Home Page) ----------
+import Hero from "@/components/Hero";
+import ServiceCard from "@/components/ServiceCard";
+import CTAButton from "@/components/CTAButton";
+import { Bot, Cpu, Workflow, Headphones, Code } from "lucide-react";
+
+export default function Home() {
+  return (
+    <>
+      <Hero />
+      <section className="py-20 px-6 max-w-6xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <ServiceCard
+          icon={<Cpu className="w-10 h-10 text-blue-500" />}
+          title="AI Systems"
+          desc="Custom AI solutions that scale with your business needs."
+        />
+        <ServiceCard
+          icon={<Code className="w-10 h-10 text-purple-500" />}
+          title="Full Stack Apps"
+          desc="Modern web & mobile applications built from strategy to launch."
+        />
+        <ServiceCard
+          icon={<Bot className="w-10 h-10 text-green-500" />}
+          title="AI Chatbots"
+          desc="Intelligent chatbots & voice assistants to engage customers."
+        />
+        <ServiceCard
+          icon={<Workflow className="w-10 h-10 text-orange-500" />}
+          title="Automation"
+          desc="End-to-end workflow automation that saves time and money."
+        />
+        <ServiceCard
+          icon={<Headphones className="w-10 h-10 text-pink-500" />}
+          title="AI Consulting"
+          desc="Expert advisory services to integrate AI into your operations."
+        />
+      </section>
+      <section className="py-20 text-center">
+        <h2 className="text-3xl font-bold mb-6">Ready to Transform?</h2>
+        <CTAButton text="Get Started" href="/contact" />
+      </section>
+    </>
+  );
+}
+
+// ---------- app/about/page.tsx ----------
+export default function About() {
+  return (
+    <section className="py-20 px-6 max-w-4xl mx-auto text-center">
+      <h1 className="text-4xl font-bold mb-6">About Us</h1>
+      <p className="text-gray-400 mb-8">
+        We are a team of AI engineers, developers, and consultants passionate
+        about helping businesses harness AI to grow smarter and faster.
+      </p>
+    </section>
+  );
+}
+
+// ---------- app/services/page.tsx ----------
+export default function Services() {
+  return (
+    <section className="py-20 px-6 max-w-5xl mx-auto text-center">
+      <h1 className="text-4xl font-bold mb-6">Our Services</h1>
+      <p className="text-gray-400">
+        From chatbots to full stack apps, we deliver AI-powered digital
+        transformations designed for business growth.
+      </p>
+    </section>
+  );
+}
+
+// ---------- app/contact/page.tsx ----------
+export default function Contact() {
+  return (
+    <section className="py-20 px-6 max-w-3xl mx-auto">
+      <h1 className="text-4xl font-bold mb-6 text-center">Contact Us</h1>
+      <form className="bg-white/5 p-6 rounded-xl space-y-4">
+        <input
+          className="w-full p-3 rounded-md bg-black/40 border border-white/10"
+          placeholder="Your Name"
+        />
+        <input
+          className="w-full p-3 rounded-md bg-black/40 border border-white/10"
+          placeholder="Your Email"
+        />
+        <textarea
+          className="w-full p-3 rounded-md bg-black/40 border border-white/10"
+          placeholder="Your Message"
+        ></textarea>
+        <button className="w-full py-3 rounded-lg bg-gradient-to-r from-blue-600 to-purple-600">
+          Send
+        </button>
+      </form>
+    </section>
+  );
+}
+
+// ---------- app/blog/page.tsx ----------
+export default function Blog() {
+  return (
+    <section className="py-20 px-6 max-w-6xl mx-auto text-center">
+      <h1 className="text-4xl font-bold mb-6">Insights & Blog</h1>
+      <p className="text-gray-400">
+        Coming soon: articles on AI, automation, and digital innovation.
+      </p>
+    </section>
+  );
+}
+
+// ---------- app/blog/[slug]/page.tsx ----------
+type Props = { params: { slug: string } };
+export default function BlogPost({ params }: Props) {
+  return (
+    <section className="py-20 px-6 max-w-3xl mx-auto">
+      <h1 className="text-4xl font-bold mb-6">Blog: {params.slug}</h1>
+      <p className="text-gray-400">This is a placeholder blog post page.</p>
+    </section>
+  );
+}
